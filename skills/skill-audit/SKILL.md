@@ -55,7 +55,7 @@ Look for what a pattern cannot see:
 
 ## 3. Judge each finding
 
-A match is a lead, not a verdict. In 1,485 popular skills the scanner had not seen before, 5.5% had
+A match is a lead, not a verdict. In 1,478 popular skills the scanner had not seen before, 5.5% had
 a HIGH or CRITICAL match, and none that we reviewed was malicious. Common harmless cases:
 
 | Match | Usually harmless when |

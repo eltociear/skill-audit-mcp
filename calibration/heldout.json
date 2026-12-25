@@ -1,9 +1,9 @@
 {
  "engine": "1.3.0",
  "skills_found": 1539,
- "skills_unique": 1485,
+ "skills_unique": 1478,
  "flagged": 81,
- "flagged_pct": 5.45,
+ "flagged_pct": 5.48,
  "skills_per_rule": {
   "download_execute": 28,
   "auth_bypass": 21,

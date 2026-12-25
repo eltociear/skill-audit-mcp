@@ -68,7 +68,7 @@ curl -X POST https://eltociear-skill-audit.hf.space/audit \
 Six of those groups are reported as **context rather than as findings**: an external
 download, a documented install command, a broad filesystem glob. They appear in the
 report and score zero. That demotion, plus requiring a dynamic-input signal on the same
-line before `eval`/`exec` counts at all, removes most of the false alarms. On 1,485 published
+line before `eval`/`exec` counts at all, removes most of the false alarms. On 1,478 published
 skills the rules had not seen before, 5.5% had a HIGH or CRITICAL match, and none that we reviewed
 was malicious. The [data and the script](https://github.com/eltociear/skill-audit-mcp/tree/main/calibration)
 are in the repository.

@@ -63,7 +63,7 @@ Measured on published skills. Counting one skill as flagged if anything in it is
 | Set | Skills | Flagged |
 |---|---|---|
 | Tuned on: 19 repositories, mostly major vendors | 963 | 23 (2.4%) |
-| **Never seen before the rules were frozen: 39 popular repositories** | **1,485** | **81 (5.5%)** |
+| **Never seen before the rules were frozen: 39 popular repositories** | **1,478** | **81 (5.5%)** |
 
 We read the matches in the unseen set and found no malicious skill. 46 of the 81 come from two
 collections that teach attack techniques and quote them; the rest is mostly documented

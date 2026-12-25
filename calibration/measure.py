@@ -3,6 +3,7 @@
 
   python3 calibration/measure.py calibration/tuned.json   ~/corpora/tuned     # re-run a set
   python3 calibration/measure.py --new REPOS.txt out.json ~/corpora/new       # start one
+  ... --not-in calibration/tuned.json ~/corpora/tuned                         # skip skills copied from that set
 
 A set file lists every repository with the commit that was scanned. Missing checkouts are cloned
 at that commit. The unit is one skill: a folder with a SKILL.md, scanned the way cli.py scans it,
@@ -66,7 +67,23 @@ def scan_skill(job):
     return digest.hexdigest(), os.path.relpath(skill, top), hits
 
 
+def jobs_for(repos, base):
+    base = os.path.expanduser(base)
+    jobs, tops = [], {}
+    for r in repos:
+        top, r['commit'] = checkout(base, r['repo'], r['commit'])
+        tops[top] = r['repo']
+        jobs += [(top, s) for s in find_skills(top)]
+    return jobs, tops
+
+
 def main(argv):
+    exclude = []
+    if '--not-in' in argv:
+        i = argv.index('--not-in')
+        with open(argv[i + 1]) as f:
+            exclude = jobs_for(json.load(f)['repos'], argv[i + 2])[0]
+        argv = argv[:i] + argv[i + 3:]
     if argv[:1] == ['--new']:
         with open(argv[1]) as f:
             repos = [{'repo': x.strip(), 'commit': None} for x in f if x.strip()]
@@ -75,17 +92,13 @@ def main(argv):
         out, base = argv
         with open(out) as f:
             repos = json.load(f)['repos']
-    base = os.path.expanduser(base)
-    jobs, tops = [], {}
-    for r in repos:
-        top, r['commit'] = checkout(base, r['repo'], r['commit'])
-        tops[top] = r['repo']
-        jobs += [(top, s) for s in find_skills(top)]
+    jobs, tops = jobs_for(repos, base)
     with multiprocessing.Pool(min(8, os.cpu_count() or 2)) as pool:
         rows = pool.map(scan_skill, jobs, chunksize=8)
+        excluded = {digest for digest, _, _ in pool.map(scan_skill, exclude, chunksize=8)}
     seen, flagged, rules, total = set(), [], {}, 0
     for (top, _), (digest, skill, hits) in zip(jobs, rows):
-        if digest in seen:
+        if digest in seen or digest in excluded:
             continue
         seen.add(digest)
         total += 1
