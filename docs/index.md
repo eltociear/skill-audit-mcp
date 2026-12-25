@@ -47,15 +47,15 @@ curl -X POST https://eltociear-skill-audit.hf.space/audit \
 |---|---|---:|---|
 | CRITICAL | Download & Execute | 7 | yes |
 | CRITICAL | Credential Exfiltration | 6 | yes |
-| CRITICAL | Cryptographic Key Generation | 5 | yes |
 | CRITICAL | Sensitive Directory Write | 3 | yes |
 | CRITICAL | Seed Phrase / Private Key Harvest | 3 | yes |
 | HIGH | External File Download | 4 | no — reported as context |
 | HIGH | Skill/Plugin Installation | 4 | no — reported as context |
 | HIGH | Arbitrary Code Execution | 7 | yes |
-| HIGH | Security Bypass | 6 | yes |
 | HIGH | Identity Impersonation | 3 | yes |
 | HIGH | Prompt Injection Markers | 4 | yes |
+| MEDIUM | Cryptographic Key Generation | 5 | yes |
+| MEDIUM | Security Bypass | 6 | yes |
 | MEDIUM | Unknown API Endpoint | 1 | no — reported as context |
 | MEDIUM | Data Collection | 2 | no — reported as context |
 | MEDIUM | Privilege Escalation | 3 | yes |
@@ -65,11 +65,15 @@ curl -X POST https://eltociear-skill-audit.hf.space/audit \
 
 **17 pattern groups, 65 regex signatures**, across 4 severity levels.
 
+Since v1.4.0 a second set of checks (`behaviors.py`) looks at a whole file: a script that reads a key
+*and* sends data out, code that is decoded and then run, reverse shells, start-up persistence. On 1,500
+malicious packages kept out of tuning, detection rose from 17.9% to 51.4%. It still misses about half.
+
 Six of those groups are reported as **context rather than as findings**: an external
 download, a documented install command, a broad filesystem glob. They appear in the
 report and score zero. That demotion, plus requiring a dynamic-input signal on the same
 line before `eval`/`exec` counts at all, removes most of the false alarms. On 1,478 published
-skills the rules had not seen before, 5.5% had a HIGH or CRITICAL match, and none that we reviewed
+skills not used for tuning, 5.8% had a HIGH or CRITICAL match, and none that we reviewed
 was malicious. The [data and the script](https://github.com/eltociear/skill-audit-mcp/tree/main/calibration)
 are in the repository.
 

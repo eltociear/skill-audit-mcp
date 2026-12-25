@@ -49,27 +49,47 @@ code unless you pass `--include-nonproduction`.
 
 | Severity | Examples |
 |---|---|
-| CRITICAL | credential files sent to the network, download-and-execute, seed-phrase harvesting, writes to `~/.ssh` and similar, **instructions hidden in invisible Unicode** |
-| HIGH | prompt injection, code execution on dynamic input, security bypass, **commands that run while the skill loads** and touch the network or secrets, **symlinks that leave the folder** |
-| MEDIUM | **hooks registered by a skill**, bidirectional control characters, world-writable modes, obfuscated blobs |
-| INFO | external URLs, broad file access, harmless load-time commands, unrestricted `Bash` in `allowed-tools`; never scored |
+| CRITICAL | **a script that reads keys, tokens or the whole environment and also sends data out**, **reverse shells**, **code decoded or fetched and then executed**, **cryptocurrency miners**, seed-phrase harvesting, **instructions hidden in invisible Unicode** |
+| HIGH | prompt injection, **"run this and do not tell the user"**, download-and-execute, **programs that install themselves to start again later**, **bare IP addresses, paste sites and request catchers**, code execution on dynamic input, **commands that run while the skill loads** and touch the network or secrets, **symlinks that leave the folder** |
+| MEDIUM | **hooks registered by a skill**, security bypass (`--no-verify`), key generation, bidirectional control characters, world-writable modes, obfuscated blobs |
+| INFO | known vendor installers such as `https://astral.sh/uv/install.sh`, external URLs, broad file access, harmless load-time commands, unrestricted `Bash` in `allowed-tools`; never scored |
 
-17 line patterns (65 signatures) plus structural checks, in **bold**, which look at how a skill is built.
+17 line patterns (65 signatures), plus the checks in **bold**, which look at a whole file or at how the
+skill is built. Reading a key is normal and so is a network call; the same script doing both is not.
 
-## How often is it wrong?
+## How good is it?
 
-Measured on published skills. Counting one skill as flagged if anything in it is HIGH or CRITICAL:
+**It catches about half.** On malicious packages it had never seen, from
+[MaliciousSkillBench](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench):
+
+| | v1.3.1 | v1.4.0 |
+|---|---|---|
+| Malicious packages caught (1,500) | 17.9% | **51.4%** |
+| Harmless `SKILL.md` files flagged (447) | 1.8% | 0.7% |
+
+The average hides a wide spread. It is good at code that does something plainly hostile and poor at
+the rest:
+
+| Source of the samples | Caught |
+|---|---|
+| SkillTrustBench (constructed) | 290 of 324 |
+| MaliciousAgentSkillsBench (human-confirmed) | 37 of 61 |
+| MalSkillBench (human-confirmed and run) | 438 of 967 |
+| SkillHarm, SkillSafetyBench (harm written as ordinary-looking instructions) | **0 of 103** |
+
+**It raises a false alarm on about one popular skill in twenty.** One skill counts as flagged if anything in it
+is HIGH or CRITICAL:
 
 | Set | Skills | Flagged |
 |---|---|---|
-| Tuned on: 19 repositories, mostly major vendors | 963 | 23 (2.4%) |
-| **Never seen before the rules were frozen: 39 popular repositories** | **1,478** | **81 (5.5%)** |
+| Tuned on: 19 repositories, mostly major vendors | 963 | 12 (1.2%) |
+| **Not used for tuning: 39 popular repositories** | **1,478** | **86 (5.8%)** |
 
-We read the matches in the unseen set and found no malicious skill. 46 of the 81 come from two
-collections that teach attack techniques and quote them; the rest is mostly documented
-`curl … | sh` installers. So expect about one alarm in twenty, and read it before acting on it.
-That second reading is the bundled skill's job. Every repository, commit, file and line is in
-[calibration/](calibration/), with the script to reproduce it.
+We read the matches in the second set and found no malicious skill. 48 of the 86 come from two
+collections that teach attack techniques and quote them. So read an alarm before acting on it, and
+read the skill even when there is none. That is what the bundled skill has your agent do. Every
+repository, commit, file and line, and the scripts to repeat both measurements, are in
+[calibration/](calibration/).
 
 **What it cannot do.** It is static and pattern-based. Someone who knows the rules can write around
 them, and a skill that fetches its instructions later can change after you scan it. A clean result
@@ -77,9 +97,9 @@ means none of these shapes were found. It does not mean safe.
 
 ### Compared with other scanners
 
-| | Needs an account | Starts the target's MCP servers | Published false-alarm data |
+| | Needs an account | Starts the target's MCP servers | Published accuracy data |
 |---|---|---|---|
-| skill-audit | no | no | yes, per file and line |
+| skill-audit | no | no | yes, per file and line; detection rate too |
 | [Snyk Agent Scan](https://github.com/snyk/agent-scan) | yes, `SNYK_TOKEN` | with your consent, to read tool descriptions | not checked |
 | [Sentry skill-scanner](https://github.com/getsentry/skills/tree/main/skills/skill-scanner) | no (needs `uv`) | no | not checked |
 
@@ -119,7 +139,7 @@ jobs:
 ```yaml
 repos:
   - repo: https://github.com/eltociear/skill-audit-mcp
-    rev: v1.3.1
+    rev: v1.4.0
     hooks:
       - id: skill-audit-mcp
 ```
@@ -141,8 +161,8 @@ docker run --rm -v "$PWD:/work" ghcr.io/eltociear/skill-audit-mcp:1 --path /work
 }
 ```
 
-Tools: `audit` (text), `audit_file`, `audit_directory`. The structural checks are in the CLI and the
-skill only. Listed in the MCP Registry as `io.github.eltociear/skill-audit-mcp`.
+Tools: `audit` (text), `audit_file`, `audit_directory`. The checks on how a skill is built
+(load-time commands, hooks, symlinks, invisible text) are in the CLI and the skill only. Listed in the MCP Registry as `io.github.eltociear/skill-audit-mcp`.
 
 ### Hosted API
 

@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.licenses="MIT"
 LABEL io.modelcontextprotocol.server.name="io.github.eltociear/skill-audit-mcp"
 
 WORKDIR /app
-COPY server.py /app/server.py
+COPY server.py behaviors.py /app/
 
 # Runs the JSON-RPC MCP server over stdio.
 ENTRYPOINT ["python3", "/app/server.py"]

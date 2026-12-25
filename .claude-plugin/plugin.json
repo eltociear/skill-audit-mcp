@@ -1,6 +1,6 @@
 {
   "name": "skill-audit",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "description": "Check agent skills, plugins and MCP servers for malicious behavior before you install them. Local, no account, nothing is executed.",
   "author": { "name": "Ikko Eltociear Ashimine", "url": "https://github.com/eltociear" },
   "homepage": "https://github.com/eltociear/skill-audit-mcp",

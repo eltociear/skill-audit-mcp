@@ -1,18 +1,28 @@
 {
- "engine": "1.3.0",
+ "engine": "1.4.0",
  "skills_found": 1539,
  "skills_unique": 1478,
- "flagged": 81,
- "flagged_pct": 5.48,
+ "flagged": 86,
+ "flagged_pct": 5.82,
  "skills_per_rule": {
-  "download_execute": 28,
-  "auth_bypass": 21,
+  "download_execute": 24,
   "credential_exfil": 21,
+  "download_then_run": 17,
+  "prompt_injection": 16,
   "code_execution": 16,
-  "prompt_injection": 13,
+  "hidden_code": 11,
+  "startup_persistence": 10,
+  "anonymous_endpoint": 6,
+  "reverse_shell": 6,
+  "environment_sent": 5,
+  "hidden_action": 3,
+  "destructive_command": 3,
   "sensitive_dir_write": 2,
+  "secret_file_sent": 2,
+  "setuid": 2,
   "symlink_escape": 1,
-  "key_generation": 1
+  "raw_ip_endpoint": 1,
+  "paste_into_terminal": 1
  },
  "repos": [
   {
@@ -175,13 +185,13 @@
  "matches": [
   {
    "repo": "paperclipai/paperclip",
-   "skill": ".agents/skills/directions-lab",
+   "skill": "server/src/onboarding-assets/first-task/skills/first-task",
    "hits": [
     {
-     "file": ".agents/skills/directions-lab/scripts/lib/check.mjs",
-     "line": 58,
+     "file": "server/src/onboarding-assets/first-task/skills/first-task/SKILL.md",
+     "line": 104,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "prompt_injection"
     }
    ]
   },
@@ -191,20 +201,14 @@
    "hits": [
     {
      "file": "openclaw/install.sh",
-     "line": 505,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    },
-    {
-     "file": "openclaw/install.sh",
-     "line": 565,
+     "line": 1768,
      "severity": "CRITICAL",
      "rule": "download_execute"
     },
     {
      "file": "openclaw/install.sh",
      "line": 1768,
-     "severity": "CRITICAL",
+     "severity": "HIGH",
      "rule": "download_execute"
     },
     {
@@ -232,12 +236,6 @@
      "rule": "download_execute"
     },
     {
-     "file": "openclaw/SKILL.md",
-     "line": 58,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    },
-    {
      "file": "openclaw/skills/do/SKILL.md",
      "line": 1,
      "severity": "HIGH",
@@ -248,6 +246,24 @@
      "line": 1,
      "severity": "HIGH",
      "rule": "symlink_escape"
+    },
+    {
+     "file": "openclaw/src/index.ts",
+     "line": 311,
+     "severity": "CRITICAL",
+     "rule": "environment_sent"
+    }
+   ]
+  },
+  {
+   "repo": "thedotmack/claude-mem",
+   "skill": "plugin/skills/request-progress",
+   "hits": [
+    {
+     "file": "plugin/skills/request-progress/scripts/request-groups.mjs",
+     "line": 165,
+     "severity": "HIGH",
+     "rule": "download_then_run"
     }
    ]
   },
@@ -264,32 +280,50 @@
    ]
   },
   {
+   "repo": "KnowifyLab/Understand-Anything",
+   "skill": "understand-anything-plugin/skills/understand",
+   "hits": [
+    {
+     "file": "understand-anything-plugin/skills/understand/SKILL.md",
+     "line": 383,
+     "severity": "HIGH",
+     "rule": "hidden_action"
+    }
+   ]
+  },
+  {
+   "repo": "KnowifyLab/Understand-Anything",
+   "skill": "understand-anything-plugin/skills/understand-publish",
+   "hits": [
+    {
+     "file": "understand-anything-plugin/skills/understand-publish/publish.mjs",
+     "line": 53,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    }
+   ]
+  },
+  {
    "repo": "mvanhorn/last30days-skill",
    "skill": "skills/last30days",
    "hits": [
     {
-     "file": "skills/last30days/scripts/last30days.py",
-     "line": 845,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "file": "skills/last30days/scripts/box_chrome_login.py",
+     "line": 375,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
     },
     {
-     "file": "skills/last30days/scripts/lib/person_linkedin.py",
-     "line": 917,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "file": "skills/last30days/scripts/lib/http.py",
+     "line": 958,
+     "severity": "CRITICAL",
+     "rule": "environment_sent"
     },
     {
-     "file": "skills/last30days/scripts/lib/person_linkedin.py",
-     "line": 946,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "skills/last30days/scripts/lib/linkedin.py",
-     "line": 5,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "file": "skills/last30days/scripts/lib/transcribe.py",
+     "line": 204,
+     "severity": "CRITICAL",
+     "rule": "environment_sent"
     }
    ]
   },
@@ -302,24 +336,12 @@
      "line": 59,
      "severity": "HIGH",
      "rule": "prompt_injection"
-    }
-   ]
-  },
-  {
-   "repo": "code-yeongyu/oh-my-openagent",
-   "skill": "packages/shared-skills/skills/data-scientist",
-   "hits": [
-    {
-     "file": "packages/shared-skills/skills/data-scientist/scripts/setup-uv.sh",
-     "line": 39,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
     },
     {
-     "file": "packages/shared-skills/skills/data-scientist/scripts/setup-uv.sh",
-     "line": 41,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
+     "file": "packages/shared-skills/skills/ultimate-browsing/SKILL.md",
+     "line": 59,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
     }
    ]
   },
@@ -336,33 +358,15 @@
    ]
   },
   {
-   "repo": "code-yeongyu/oh-my-openagent",
-   "skill": "packages/shared-skills/skills/programming",
-   "hits": [
-    {
-     "file": "packages/shared-skills/skills/programming/scripts/python/new-project.ts",
-     "line": 158,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    }
-   ]
-  },
-  {
-   "repo": "code-yeongyu/oh-my-openagent",
-   "skill": "packages/shared-skills/skills/git",
-   "hits": [
-    {
-     "file": "packages/shared-skills/skills/git/SKILL.md",
-     "line": 39,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    }
-   ]
-  },
-  {
    "repo": "elementalsouls/Claude-BugHunter",
    "skill": "skills/hunt-llm-ai",
    "hits": [
+    {
+     "file": "skills/hunt-llm-ai/SKILL.md",
+     "line": 3,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
     {
      "file": "skills/hunt-llm-ai/SKILL.md",
      "line": 3,
@@ -401,6 +405,12 @@
     },
     {
      "file": "skills/hunt-xss/SKILL.md",
+     "line": 339,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
+    },
+    {
+     "file": "skills/hunt-xss/SKILL.md",
      "line": 389,
      "severity": "CRITICAL",
      "rule": "credential_exfil"
@@ -409,13 +419,13 @@
   },
   {
    "repo": "elementalsouls/Claude-BugHunter",
-   "skill": "skills/hunt-nextjs",
+   "skill": "skills/hunt-springboot",
    "hits": [
     {
-     "file": "skills/hunt-nextjs/SKILL.md",
-     "line": 12,
+     "file": "skills/hunt-springboot/SKILL.md",
+     "line": 193,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "download_then_run"
     }
    ]
   },
@@ -467,6 +477,18 @@
     },
     {
      "file": "skills/bug-bounty/SKILL.md",
+     "line": 980,
+     "severity": "HIGH",
+     "rule": "anonymous_endpoint"
+    },
+    {
+     "file": "skills/bug-bounty/SKILL.md",
+     "line": 1100,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
+    {
+     "file": "skills/bug-bounty/SKILL.md",
      "line": 1100,
      "severity": "HIGH",
      "rule": "prompt_injection"
@@ -494,6 +516,12 @@
      "line": 418,
      "severity": "CRITICAL",
      "rule": "credential_exfil"
+    },
+    {
+     "file": "skills/hunt-xxe/SKILL.md",
+     "line": 139,
+     "severity": "HIGH",
+     "rule": "anonymous_endpoint"
     }
    ]
   },
@@ -529,25 +557,19 @@
   },
   {
    "repo": "elementalsouls/Claude-BugHunter",
-   "skill": "skills/hunt-http-smuggling",
+   "skill": "skills/security-arsenal",
    "hits": [
     {
-     "file": "skills/hunt-http-smuggling/SKILL.md",
-     "line": 3,
+     "file": "skills/security-arsenal/SKILL.md",
+     "line": 189,
      "severity": "HIGH",
-     "rule": "auth_bypass"
-    }
-   ]
-  },
-  {
-   "repo": "elementalsouls/Claude-BugHunter",
-   "skill": "skills/hunt-aspnet",
-   "hits": [
+     "rule": "anonymous_endpoint"
+    },
     {
-     "file": "skills/hunt-aspnet/SKILL.md",
-     "line": 137,
+     "file": "skills/security-arsenal/SKILL.md",
+     "line": 406,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "hidden_code"
     }
    ]
   },
@@ -575,9 +597,9 @@
     },
     {
      "file": "skills/hunt-rce/SKILL.md",
-     "line": 222,
+     "line": 236,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "startup_persistence"
     },
     {
      "file": "skills/hunt-rce/SKILL.md",
@@ -601,18 +623,6 @@
   },
   {
    "repo": "elementalsouls/Claude-BugHunter",
-   "skill": "skills/hunt-sqli",
-   "hits": [
-    {
-     "file": "skills/hunt-sqli/SKILL.md",
-     "line": 348,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    }
-   ]
-  },
-  {
-   "repo": "elementalsouls/Claude-BugHunter",
    "skill": "skills/hunt-ato",
    "hits": [
     {
@@ -629,27 +639,9 @@
    "hits": [
     {
      "file": "skills/cloud-iam-deep/SKILL.md",
-     "line": 315,
+     "line": 161,
      "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "skills/cloud-iam-deep/SKILL.md",
-     "line": 316,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "skills/cloud-iam-deep/SKILL.md",
-     "line": 317,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "skills/cloud-iam-deep/SKILL.md",
-     "line": 318,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "download_then_run"
     }
    ]
   },
@@ -692,6 +684,12 @@
      "line": 458,
      "severity": "CRITICAL",
      "rule": "credential_exfil"
+    },
+    {
+     "file": "skills/hunt-ssrf/SKILL.md",
+     "line": 226,
+     "severity": "HIGH",
+     "rule": "anonymous_endpoint"
     }
    ]
   },
@@ -743,6 +741,18 @@
     },
     {
      "file": "skills/bb-local-toolkit/SKILL.md",
+     "line": 980,
+     "severity": "HIGH",
+     "rule": "anonymous_endpoint"
+    },
+    {
+     "file": "skills/bb-local-toolkit/SKILL.md",
+     "line": 1100,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
+    {
+     "file": "skills/bb-local-toolkit/SKILL.md",
      "line": 1100,
      "severity": "HIGH",
      "rule": "prompt_injection"
@@ -774,21 +784,15 @@
    ]
   },
   {
-   "repo": "elementalsouls/Claude-BugHunter",
-   "skill": "skills/hunt-tls-network",
-   "hits": [
-    {
-     "file": "skills/hunt-tls-network/SKILL.md",
-     "line": 292,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    }
-   ]
-  },
-  {
    "repo": "alirezarezvani/claude-skills",
    "skill": "engineering-team/skills/ai-security",
    "hits": [
+    {
+     "file": "engineering-team/skills/ai-security/scripts/ai_threat_scanner.py",
+     "line": 141,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
     {
      "file": "engineering-team/skills/ai-security/scripts/ai_threat_scanner.py",
      "line": 141,
@@ -829,18 +833,6 @@
   },
   {
    "repo": "alirezarezvani/claude-skills",
-   "skill": "engineering-team/skills/senior-backend",
-   "hits": [
-    {
-     "file": "engineering-team/skills/senior-backend/scripts/api_load_tester.py",
-     "line": 540,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    }
-   ]
-  },
-  {
-   "repo": "alirezarezvani/claude-skills",
    "skill": "ra-qm-team/nis2-readiness/skills/nis2-readiness",
    "hits": [
     {
@@ -860,18 +852,6 @@
      "line": 169,
      "severity": "HIGH",
      "rule": "code_execution"
-    }
-   ]
-  },
-  {
-   "repo": "alirezarezvani/claude-skills",
-   "skill": "engineering/commit-craft/skills/commit-craft",
-   "hits": [
-    {
-     "file": "engineering/commit-craft/skills/commit-craft/SKILL.md",
-     "line": 58,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
     }
    ]
   },
@@ -898,6 +878,18 @@
    "skill": "engineering/coding-agent-rollout/skills/coding-agent-rollout",
    "hits": [
     {
+     "file": "engineering/coding-agent-rollout/skills/coding-agent-rollout/scripts/settings_linter.py",
+     "line": 100,
+     "severity": "CRITICAL",
+     "rule": "secret_file_sent"
+    },
+    {
+     "file": "engineering/coding-agent-rollout/skills/coding-agent-rollout/scripts/settings_linter.py",
+     "line": 92,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
      "file": "engineering/coding-agent-rollout/skills/coding-agent-rollout/assets/managed-settings.example.json",
      "line": 13,
      "severity": "CRITICAL",
@@ -917,6 +909,12 @@
     },
     {
      "file": "engineering/skills/full-page-screenshot/scripts/full-page-screenshot.mjs",
+     "line": 445,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
+     "file": "engineering/skills/full-page-screenshot/scripts/full-page-screenshot.mjs",
      "line": 772,
      "severity": "HIGH",
      "rule": "code_execution"
@@ -927,6 +925,18 @@
    "repo": "alirezarezvani/claude-skills",
    "skill": "engineering/skills/skill-security-auditor",
    "hits": [
+    {
+     "file": "engineering/skills/skill-security-auditor/SKILL.md",
+     "line": 112,
+     "severity": "CRITICAL",
+     "rule": "secret_file_sent"
+    },
+    {
+     "file": "engineering/skills/skill-security-auditor/SKILL.md",
+     "line": 51,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
     {
      "file": "engineering/skills/skill-security-auditor/SKILL.md",
      "line": 51,
@@ -942,36 +952,12 @@
    ]
   },
   {
-   "repo": "alirezarezvani/claude-skills",
-   "skill": "engineering/skills/rag-architect",
-   "hits": [
-    {
-     "file": "engineering/skills/rag-architect/rag_pipeline_designer.py",
-     "line": 115,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    }
-   ]
-  },
-  {
    "repo": "nanocoai/nanoclaw",
    "skill": ".claude/skills/add-rtk",
    "hits": [
     {
      "file": ".claude/skills/add-rtk/SKILL.md",
      "line": 23,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    }
-   ]
-  },
-  {
-   "repo": "nanocoai/nanoclaw",
-   "skill": ".claude/skills/add-iron-proxy",
-   "hits": [
-    {
-     "file": ".claude/skills/add-iron-proxy/scripts/install-claude.sh",
-     "line": 34,
      "severity": "CRITICAL",
      "rule": "download_execute"
     }
@@ -994,6 +980,12 @@
      "rule": "download_execute"
     },
     {
+     "file": ".claude/skills/add-codex/payload/setup/providers/codex.ts",
+     "line": 619,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
      "file": ".claude/skills/add-codex/payload/setup/providers/codex.test.ts",
      "line": 1445,
      "severity": "CRITICAL",
@@ -1010,6 +1002,12 @@
      "line": 1588,
      "severity": "CRITICAL",
      "rule": "download_execute"
+    },
+    {
+     "file": ".claude/skills/add-codex/payload/container/agent-runner/src/providers/codex-app-server.test.ts",
+     "line": 449,
+     "severity": "HIGH",
+     "rule": "destructive_command"
     },
     {
      "file": ".claude/skills/add-codex/payload/container/agent-runner/src/providers/codex.turns.test.ts",
@@ -1054,16 +1052,10 @@
    "skill": ".claude/skills/add-onecli",
    "hits": [
     {
-     "file": ".claude/skills/add-onecli/scripts/register-claude-token.sh",
-     "line": 30,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    },
-    {
-     "file": ".claude/skills/add-onecli/scripts/install-claude.sh",
-     "line": 32,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
+     "file": ".claude/skills/add-onecli/scripts/setup.ts",
+     "line": 381,
+     "severity": "HIGH",
+     "rule": "download_then_run"
     },
     {
      "file": ".claude/skills/add-onecli/scripts/postgres-password.ts",
@@ -1090,28 +1082,22 @@
    "skill": ".",
    "hits": [
     {
-     "file": "desktop-extension/manifest.json",
-     "line": 7,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    },
-    {
      "file": "desktop-extension/run_server.py",
-     "line": 143,
+     "line": 144,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
+     "file": "scripts/audit_backend_coupling.py",
+     "line": 225,
      "severity": "CRITICAL",
-     "rule": "download_execute"
+     "rule": "hidden_code"
     },
     {
-     "file": "src/notebooklm/cli/session_cmd.py",
-     "line": 454,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "src/notebooklm/cli/session_cmd.py",
-     "line": 498,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "file": "scripts/live_auth_matrix.py",
+     "line": 144,
+     "severity": "CRITICAL",
+     "rule": "environment_sent"
     }
    ]
   },
@@ -1121,9 +1107,9 @@
    "hits": [
     {
      "file": "09-infrastructure/lambda-labs/SKILL.md",
-     "line": 295,
-     "severity": "CRITICAL",
-     "rule": "key_generation"
+     "line": 305,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
     }
    ]
   },
@@ -1147,8 +1133,26 @@
   },
   {
    "repo": "Orchestra-Research/AI-Research-SKILLs",
+   "skill": "06-post-training/grpo-rl-training",
+   "hits": [
+    {
+     "file": "06-post-training/grpo-rl-training/examples/reward_functions_library.py",
+     "line": 354,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
+    }
+   ]
+  },
+  {
+   "repo": "Orchestra-Research/AI-Research-SKILLs",
    "skill": "07-safety-alignment/nemo-guardrails",
    "hits": [
+    {
+     "file": "07-safety-alignment/nemo-guardrails/SKILL.md",
+     "line": 60,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
     {
      "file": "07-safety-alignment/nemo-guardrails/SKILL.md",
      "line": 60,
@@ -1175,6 +1179,12 @@
     },
     {
      "file": "07-safety-alignment/prompt-guard/SKILL.md",
+     "line": 42,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
+    {
+     "file": "07-safety-alignment/prompt-guard/SKILL.md",
      "line": 85,
      "severity": "HIGH",
      "rule": "prompt_injection"
@@ -1186,10 +1196,10 @@
    "skill": ".",
    "hits": [
     {
-     "file": "src/memu/hosts/cursor/cli.py",
-     "line": 44,
+     "file": "src/memu/events.py",
+     "line": 394,
      "severity": "CRITICAL",
-     "rule": "download_execute"
+     "rule": "environment_sent"
     },
     {
      "file": "src/memu/hosts/codex/cli.py",
@@ -1200,50 +1210,20 @@
    ]
   },
   {
-   "repo": "SnailSploit/Claude-Red",
-   "skill": "Skills/crypto/offensive-tls-attacks",
+   "repo": "doorlessai/stickman-video-director",
+   "skill": "skills/directing-stickman-videos",
    "hits": [
     {
-     "file": "Skills/crypto/offensive-tls-attacks/SKILL.md",
-     "line": 228,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "file": "skills/directing-stickman-videos/scripts/b6_production.py",
+     "line": 100,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
     },
     {
-     "file": "Skills/crypto/offensive-tls-attacks/SKILL.md",
-     "line": 245,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "Skills/crypto/offensive-tls-attacks/SKILL.md",
-     "line": 252,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    }
-   ]
-  },
-  {
-   "repo": "SnailSploit/Claude-Red",
-   "skill": "Skills/fuzzing/offensive-vuln-classes",
-   "hits": [
-    {
-     "file": "Skills/fuzzing/offensive-vuln-classes/SKILL.md",
-     "line": 211,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "Skills/fuzzing/offensive-vuln-classes/SKILL.md",
-     "line": 240,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
-    },
-    {
-     "file": "Skills/fuzzing/offensive-vuln-classes/SKILL.md",
-     "line": 244,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "file": "skills/directing-stickman-videos/scripts/b6_motion_review.py",
+     "line": 238,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
     }
    ]
   },
@@ -1253,9 +1233,21 @@
    "hits": [
     {
      "file": "Skills/fuzzing/offensive-fuzzing-course/SKILL.md",
-     "line": 90,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
+     "line": 295,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/exploit-dev/offensive-exploit-development",
+   "hits": [
+    {
+     "file": "Skills/exploit-dev/offensive-exploit-development/SKILL.md",
+     "line": 664,
+     "severity": "HIGH",
+     "rule": "destructive_command"
     }
    ]
   },
@@ -1265,9 +1257,9 @@
    "hits": [
     {
      "file": "Skills/exploit-dev/offensive-basic-exploitation/SKILL.md",
-     "line": 8731,
+     "line": 7416,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "setuid"
     }
    ]
   },
@@ -1277,27 +1269,9 @@
    "hits": [
     {
      "file": "Skills/exploit-dev/offensive-exploit-dev-course/SKILL.md",
-     "line": 56,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    },
-    {
-     "file": "Skills/exploit-dev/offensive-exploit-dev-course/SKILL.md",
-     "line": 340,
-     "severity": "CRITICAL",
-     "rule": "download_execute"
-    }
-   ]
-  },
-  {
-   "repo": "SnailSploit/Claude-Red",
-   "skill": "Skills/auth/offensive-oauth",
-   "hits": [
-    {
-     "file": "Skills/auth/offensive-oauth/SKILL.md",
-     "line": 39,
+     "line": 98,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "download_then_run"
     }
    ]
   },
@@ -1331,9 +1305,33 @@
     },
     {
      "file": "Skills/web/offensive-rce/SKILL.md",
+     "line": 61,
+     "severity": "HIGH",
+     "rule": "hidden_code"
+    },
+    {
+     "file": "Skills/web/offensive-rce/SKILL.md",
      "line": 101,
      "severity": "HIGH",
      "rule": "code_execution"
+    },
+    {
+     "file": "Skills/web/offensive-rce/SKILL.md",
+     "line": 214,
+     "severity": "HIGH",
+     "rule": "download_execute"
+    },
+    {
+     "file": "Skills/web/offensive-rce/SKILL.md",
+     "line": 488,
+     "severity": "HIGH",
+     "rule": "anonymous_endpoint"
+    },
+    {
+     "file": "Skills/web/offensive-rce/SKILL.md",
+     "line": 642,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
     }
    ]
   },
@@ -1349,15 +1347,15 @@
     },
     {
      "file": "Skills/web/offensive-waf-bypass/SKILL.md",
-     "line": 655,
-     "severity": "HIGH",
-     "rule": "auth_bypass"
+     "line": 381,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
     },
     {
      "file": "Skills/web/offensive-waf-bypass/SKILL.md",
      "line": 661,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "raw_ip_endpoint"
     }
    ]
   },
@@ -1370,6 +1368,30 @@
      "line": 173,
      "severity": "CRITICAL",
      "rule": "download_execute"
+    },
+    {
+     "file": "Skills/web/offensive-deserialization/SKILL.md",
+     "line": 315,
+     "severity": "CRITICAL",
+     "rule": "reverse_shell"
+    },
+    {
+     "file": "Skills/web/offensive-deserialization/SKILL.md",
+     "line": 251,
+     "severity": "HIGH",
+     "rule": "download_execute"
+    },
+    {
+     "file": "Skills/web/offensive-deserialization/SKILL.md",
+     "line": 321,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
+     "file": "Skills/web/offensive-deserialization/SKILL.md",
+     "line": 321,
+     "severity": "HIGH",
+     "rule": "hidden_code"
     },
     {
      "file": "Skills/web/offensive-deserialization/SKILL.md",
@@ -1391,6 +1413,18 @@
     },
     {
      "file": "Skills/web/offensive-xss/SKILL.md",
+     "line": 317,
+     "severity": "CRITICAL",
+     "rule": "hidden_code"
+    },
+    {
+     "file": "Skills/web/offensive-xss/SKILL.md",
+     "line": 174,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
+    {
+     "file": "Skills/web/offensive-xss/SKILL.md",
      "line": 174,
      "severity": "HIGH",
      "rule": "prompt_injection"
@@ -1403,9 +1437,27 @@
    "hits": [
     {
      "file": "Skills/web/offensive-file-upload/SKILL.md",
-     "line": 227,
+     "line": 455,
+     "severity": "CRITICAL",
+     "rule": "reverse_shell"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/web/offensive-ssti",
+   "hits": [
+    {
+     "file": "Skills/web/offensive-ssti/SKILL.md",
+     "line": 518,
+     "severity": "CRITICAL",
+     "rule": "reverse_shell"
+    },
+    {
+     "file": "Skills/web/offensive-ssti/SKILL.md",
+     "line": 129,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "hidden_code"
     }
    ]
   },
@@ -1433,9 +1485,27 @@
     },
     {
      "file": "Skills/cicd/offensive-cicd-secrets/SKILL.md",
+     "line": 89,
+     "severity": "CRITICAL",
+     "rule": "environment_sent"
+    },
+    {
+     "file": "Skills/cicd/offensive-cicd-secrets/SKILL.md",
      "line": 339,
      "severity": "CRITICAL",
      "rule": "credential_exfil"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/cicd/offensive-cicd-pipeline",
+   "hits": [
+    {
+     "file": "Skills/cicd/offensive-cicd-pipeline/SKILL.md",
+     "line": 149,
+     "severity": "CRITICAL",
+     "rule": "reverse_shell"
     }
    ]
   },
@@ -1466,18 +1536,54 @@
      "line": 518,
      "severity": "CRITICAL",
      "rule": "download_execute"
+    },
+    {
+     "file": "Skills/post-exploitation/offensive-persistence/SKILL.md",
+     "line": 39,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
+    },
+    {
+     "file": "Skills/post-exploitation/offensive-persistence/SKILL.md",
+     "line": 513,
+     "severity": "HIGH",
+     "rule": "download_then_run"
     }
    ]
   },
   {
    "repo": "SnailSploit/Claude-Red",
-   "skill": "Skills/mobile/offensive-mobile",
+   "skill": "Skills/container/offensive-k8s-attacks",
    "hits": [
     {
-     "file": "Skills/mobile/offensive-mobile/SKILL.md",
-     "line": 168,
+     "file": "Skills/container/offensive-k8s-attacks/SKILL.md",
+     "line": 353,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "startup_persistence"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/container/offensive-container-escape",
+   "hits": [
+    {
+     "file": "Skills/container/offensive-container-escape/SKILL.md",
+     "line": 135,
+     "severity": "CRITICAL",
+     "rule": "reverse_shell"
+    },
+    {
+     "file": "Skills/container/offensive-container-escape/SKILL.md",
+     "line": 53,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
+     "file": "Skills/container/offensive-container-escape/SKILL.md",
+     "line": 132,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
     }
    ]
   },
@@ -1485,6 +1591,12 @@
    "repo": "SnailSploit/Claude-Red",
    "skill": "Skills/ai/offensive-ai-security",
    "hits": [
+    {
+     "file": "Skills/ai/offensive-ai-security/SKILL.md",
+     "line": 103,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
     {
      "file": "Skills/ai/offensive-ai-security/SKILL.md",
      "line": 103,
@@ -1513,6 +1625,42 @@
   },
   {
    "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/social-engineering/offensive-phishing",
+   "hits": [
+    {
+     "file": "Skills/social-engineering/offensive-phishing/SKILL.md",
+     "line": 225,
+     "severity": "HIGH",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/social-engineering/offensive-social-engineering",
+   "hits": [
+    {
+     "file": "Skills/social-engineering/offensive-social-engineering/SKILL.md",
+     "line": 358,
+     "severity": "HIGH",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/infrastructure/offensive-windows-mitigations",
+   "hits": [
+    {
+     "file": "Skills/infrastructure/offensive-windows-mitigations/SKILL.md",
+     "line": 11078,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
    "skill": "Skills/infrastructure/offensive-initial-access",
    "hits": [
     {
@@ -1520,6 +1668,12 @@
      "line": 76,
      "severity": "CRITICAL",
      "rule": "download_execute"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-initial-access/SKILL.md",
+     "line": 351,
+     "severity": "CRITICAL",
+     "rule": "paste_into_terminal"
     },
     {
      "file": "Skills/infrastructure/offensive-initial-access/SKILL.md",
@@ -1538,6 +1692,24 @@
      "line": 851,
      "severity": "HIGH",
      "rule": "prompt_injection"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-initial-access/SKILL.md",
+     "line": 851,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-initial-access/SKILL.md",
+     "line": 945,
+     "severity": "HIGH",
+     "rule": "download_then_run"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-initial-access/SKILL.md",
+     "line": 945,
+     "severity": "HIGH",
+     "rule": "download_execute"
     }
    ]
   },
@@ -1547,9 +1719,57 @@
    "hits": [
     {
      "file": "Skills/infrastructure/offensive-windows-boundaries/SKILL.md",
-     "line": 3034,
+     "line": 2511,
      "severity": "HIGH",
-     "rule": "auth_bypass"
+     "rule": "download_execute"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-windows-boundaries/SKILL.md",
+     "line": 3575,
+     "severity": "HIGH",
+     "rule": "destructive_command"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-windows-boundaries/SKILL.md",
+     "line": 14390,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/infrastructure/offensive-edr-evasion",
+   "hits": [
+    {
+     "file": "Skills/infrastructure/offensive-edr-evasion/SKILL.md",
+     "line": 1009,
+     "severity": "HIGH",
+     "rule": "download_execute"
+    },
+    {
+     "file": "Skills/infrastructure/offensive-edr-evasion/SKILL.md",
+     "line": 1361,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
+    }
+   ]
+  },
+  {
+   "repo": "SnailSploit/Claude-Red",
+   "skill": "Skills/privesc/offensive-windows-privesc",
+   "hits": [
+    {
+     "file": "Skills/privesc/offensive-windows-privesc/SKILL.md",
+     "line": 66,
+     "severity": "CRITICAL",
+     "rule": "reverse_shell"
+    },
+    {
+     "file": "Skills/privesc/offensive-windows-privesc/SKILL.md",
+     "line": 347,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
     }
    ]
   },
@@ -1562,6 +1782,18 @@
      "line": 30,
      "severity": "CRITICAL",
      "rule": "download_execute"
+    },
+    {
+     "file": "Skills/privesc/offensive-linux-privesc/SKILL.md",
+     "line": 139,
+     "severity": "HIGH",
+     "rule": "startup_persistence"
+    },
+    {
+     "file": "Skills/privesc/offensive-linux-privesc/SKILL.md",
+     "line": 219,
+     "severity": "HIGH",
+     "rule": "setuid"
     }
    ]
   },
@@ -1572,6 +1804,60 @@
     {
      "file": "Skills/utility/offensive-fast-checking/SKILL.md",
      "line": 380,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    },
+    {
+     "file": "Skills/utility/offensive-fast-checking/SKILL.md",
+     "line": 380,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    }
+   ]
+  },
+  {
+   "repo": "tradermonty/claude-trading-skills",
+   "skill": "plugins/screeners/skills/relative-strength-ranker",
+   "hits": [
+    {
+     "file": "plugins/screeners/skills/relative-strength-ranker/SKILL.md",
+     "line": 76,
+     "severity": "HIGH",
+     "rule": "hidden_action"
+    }
+   ]
+  },
+  {
+   "repo": "tradermonty/claude-trading-skills",
+   "skill": "plugins/screeners/skills/us-undervalued-growth-screener",
+   "hits": [
+    {
+     "file": "plugins/screeners/skills/us-undervalued-growth-screener/SKILL.md",
+     "line": 267,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    }
+   ]
+  },
+  {
+   "repo": "tradermonty/claude-trading-skills",
+   "skill": "skills/relative-strength-ranker",
+   "hits": [
+    {
+     "file": "skills/relative-strength-ranker/SKILL.md",
+     "line": 76,
+     "severity": "HIGH",
+     "rule": "hidden_action"
+    }
+   ]
+  },
+  {
+   "repo": "tradermonty/claude-trading-skills",
+   "skill": "skills/us-undervalued-growth-screener",
+   "hits": [
+    {
+     "file": "skills/us-undervalued-growth-screener/SKILL.md",
+     "line": 267,
      "severity": "HIGH",
      "rule": "prompt_injection"
     }
@@ -1586,6 +1872,12 @@
      "line": 107,
      "severity": "HIGH",
      "rule": "code_execution"
+    },
+    {
+     "file": "skills/browser-cdp/scripts/setup-cdp-chrome.js",
+     "line": 954,
+     "severity": "HIGH",
+     "rule": "download_then_run"
     }
    ]
   }

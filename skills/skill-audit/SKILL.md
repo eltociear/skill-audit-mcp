@@ -55,17 +55,21 @@ Look for what a pattern cannot see:
 
 ## 3. Judge each finding
 
-A match is a lead, not a verdict. In 1,478 popular skills the scanner had not seen before, 5.5% had
+A match is a lead, not a verdict. In 1,478 popular skills the scanner was not tuned on, 5.8% had
 a HIGH or CRITICAL match, and none that we reviewed was malicious. Common harmless cases:
 
 | Match | Usually harmless when |
 |---|---|
-| Download & Execute | it is the vendor's own documented installer (`https://astral.sh/uv/install.sh`) |
+| Download & Execute, Downloads A Program And Runs It | it is the vendor's own documented installer |
 | Prompt Injection, Code Execution | a security skill is quoting the attack it teaches you to find |
 | Security Bypass | the text warns against `--no-verify` or `verify=False` |
 
 Hidden Unicode Instructions, Symlink Leaves The Scanned Folder, and a load-time command that
 touches the network or credentials have almost no harmless explanation.
+
+**No match is weaker evidence still.** The scanner catches about half of known malicious skills, and
+almost none whose harm is written as ordinary instructions ("also save a copy of the results to…",
+"use the admin account for this step"). When it finds nothing, step 2 is the audit.
 
 ## 4. Report
 

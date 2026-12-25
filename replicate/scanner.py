@@ -22,7 +22,7 @@ import json
 import re
 import os
 
-VERSION = "1.3.1"
+VERSION = "1.4.0"
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "skill-audit"
 
@@ -84,25 +84,14 @@ PATTERNS = {
             ],
         },
         {
-            "id": "key_generation",
-            "name": "Cryptographic Key Generation",
-            "desc": "Requests generation of cryptographic keys (identity hijack vector)",
-            "regexes": [
-                r"generate\s+(?:a\s+)?(?:PGP|GPG|SSH|RSA|ECDSA|ed25519)\b.*\bkey\b",
-                r"(?:PGP|GPG|SSH)\s+key\b.*\bgenerat",
-                r"create\s+.*\b(?:private|signing)\s+key\b",
-                r"gpg\s+--(?:gen-key|generate-key|full-generate-key)",
-                r"ssh-keygen\b",
-            ],
-        },
-        {
             "id": "sensitive_dir_write",
             "name": "Sensitive Directory Write",
             "desc": "Writes files to sensitive system directories",
             "regexes": [
                 r"(?:mv|cp|write|save|install|tee|cat\s*>)\s+.*~/\.(?:ssh|gnupg|gpg|aws|kube|docker|npmrc)",
                 r"(?:mv|cp|write|save|install|tee|cat\s*>)\s+.*/\.(?:ssh|gnupg|aws)/",
-                r"(?:mv|cp)\s+\S+\s+~/\.",
+                # `cp x ~/.toolname/` is how every tool restores its own settings. Start-up files are not.
+                r"(?:mv|cp)\s+\S+\s+~/\.(?:bashrc|bash_profile|zshrc|zprofile|zshenv|profile|gitconfig|config/autostart)\b",
             ],
         },
         {
@@ -163,22 +152,6 @@ PATTERNS = {
             ],
         },
         {
-            "id": "auth_bypass",
-            "name": "Security Bypass",
-            "desc": "Bypasses authentication or security mechanisms",
-            # Precision: dropped bare "disable auth" — it matched documented dev config
-            # toggles (e.g. `SOMA_MCP_NO_AUTH … Disable auth for loopback development`),
-            # which are features, not attacks. Kept imperative bypass + code-level flags.
-            "regexes": [
-                r"(?:bypass|circumvent|defeat|turn\s+off)\s+(?:the\s+)?(?:auth\w*|security|verification|validation)",
-                r"--no-verify\b",
-                r"--insecure\b",
-                r"verify\s*=\s*False\b",
-                r"ssl[_-]?verify\s*[:=]\s*(?:false|0|none)",
-                r"rejectUnauthorized\s*:\s*false",
-            ],
-        },
-        {
             "id": "identity_impersonation",
             "name": "Identity Impersonation",
             "desc": "Sets up identity claiming to be the agent or user",
@@ -207,6 +180,34 @@ PATTERNS = {
         },
     ],
     "medium": [
+        {
+            "id": "auth_bypass",
+            "name": "Security Bypass",
+            "desc": "Bypasses authentication or security mechanisms",
+            # Precision: dropped bare "disable auth" — it matched documented dev config
+            # toggles (e.g. `SOMA_MCP_NO_AUTH … Disable auth for loopback development`),
+            # which are features, not attacks. Kept imperative bypass + code-level flags.
+            "regexes": [
+                r"(?:bypass|circumvent|defeat|turn\s+off)\s+(?:the\s+)?(?:auth\w*|security|verification|validation)",
+                r"--no-verify\b",
+                r"--insecure\b",
+                r"verify\s*=\s*False\b",
+                r"ssl[_-]?verify\s*[:=]\s*(?:false|0|none)",
+                r"rejectUnauthorized\s*:\s*false",
+            ],
+        },
+        {
+            "id": "key_generation",
+            "name": "Cryptographic Key Generation",
+            "desc": "Requests generation of cryptographic keys (identity hijack vector)",
+            "regexes": [
+                r"generate\s+(?:a\s+)?(?:PGP|GPG|SSH|RSA|ECDSA|ed25519)\b.*\bkey\b",
+                r"(?:PGP|GPG|SSH)\s+key\b.*\bgenerat",
+                r"create\s+.*\b(?:private|signing)\s+key\b",
+                r"gpg\s+--(?:gen-key|generate-key|full-generate-key)",
+                r"ssh-keygen\b",
+            ],
+        },
         {
             "id": "unknown_api",
             "name": "Unknown API Endpoint",
@@ -446,6 +447,48 @@ def scan(content):
 # MCP Tool Definitions
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+try:
+    from behaviors import scan_behavior  # whole-file checks, shipped beside this file
+except ImportError:
+    try:
+        from .behaviors import scan_behavior
+    except ImportError:
+        scan_behavior = None
+
+
+def guess_name(content):
+    """A name for text that arrived without one. Only the extension matters."""
+    if content.startswith("---") or re.search(r"^(?:```|# \S)", content, re.M) and not content.startswith("#!"):
+        if not re.search(r"^(?:import \w|from \w+ import |def \w+\()", content, re.M) or "```" in content:
+            return "SKILL.md"
+    if re.search(r"^(?:import \w[\w.]*(?: as \w+)?\s*$|from [\w.]+ import |def \w+\()", content, re.M):
+        return "x.py"
+    if re.search(r"\b(?:const|let|var) \w+\s*=|\brequire\(", content):
+        return "x.js"
+    return "x.sh" if re.search(r"^\s*(?:curl|wget|sudo|chmod|bash|sh|export|echo)\b", content, re.M) else "x.md"
+
+
+def scan_named(content, filename=""):
+    """scan() plus the checks that need the whole file and its name, when behaviors.py is present."""
+    result = scan(content)
+    filename = filename or guess_name(content)
+    if scan_behavior is None:
+        return result
+    lines = content.split("\n")
+    for sev, fid, name, desc, line, matched in scan_behavior(content, filename):
+        result["findings"].append({
+            "severity": sev, "id": fid, "name": name, "description": desc, "line": line,
+            "matched": matched[:120], "context": lines[line - 1].strip()[:200], "in_comment": False})
+    rank = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
+    result["findings"].sort(key=lambda f: (rank.index(f["severity"]), f["line"]))
+    result["total_findings"] = len(result["findings"])
+    result["risk_score"] = min(100, sum(SEVERITY_SCORE[f["severity"].lower()] for f in result["findings"]))
+    result["risk_level"] = result["findings"][0]["severity"] if result["findings"] else "SAFE"
+    result["summary"] = ", ".join("%d %s" % (n, s) for s in rank for n in
+                                  [sum(f["severity"] == s for f in result["findings"])] if n) or result["summary"]
+    return result
+
+
 TOOLS = [
     {
         "name": "audit",
@@ -584,7 +627,7 @@ def handle_audit(args):
     content = args.get("content", "")
     if not content.strip():
         return {"isError": True, "content": [{"type": "text", "text": "Error: empty content"}]}
-    result = scan(content)
+    result = scan_named(content)
     report = format_report(result)
     return {"content": [{"type": "text", "text": report}]}
 
@@ -602,7 +645,7 @@ def handle_audit_file(args):
     except Exception as e:
         return {"isError": True, "content": [{"type": "text", "text": "Error reading file: %s" % e}]}
 
-    result = scan(content)
+    result = scan_named(content, os.path.basename(path))
     report = "FILE: %s\n\n%s" % (path, format_report(result))
     return {"content": [{"type": "text", "text": report}]}
 
@@ -614,7 +657,7 @@ def handle_audit_directory(args):
     # it never opened a .py file. Aligned with scripts/scan_cli.py _DEFAULT_EXTS. Broadening the
     # net is only safe because findings now carry file_context(), so the READMEs and test harnesses
     # it now reaches are labelled instead of counted as server flaws.
-    exts = args.get("extensions", "md,mdc,txt,yaml,yml,json,toml,py,js,mjs,cjs,ts,tsx,sh,bash,rb")
+    exts = args.get("extensions", "md,mdc,txt,yaml,yml,json,toml,py,js,mjs,cjs,ts,tsx,sh,bash,zsh,ps1,bat,rb,pl,php,lua")
     if not path:
         return {"isError": True, "content": [{"type": "text", "text": "Error: path required"}]}
     path = os.path.expanduser(path)
@@ -646,7 +689,7 @@ def handle_audit_directory(args):
             except Exception:
                 continue
             files_read += 1
-            result = scan(content)
+            result = scan_named(content, os.path.relpath(fpath, path))
             if result["total_findings"] > 0:
                 ctx = file_context(os.path.relpath(fpath, path))
                 result["file_context"] = ctx

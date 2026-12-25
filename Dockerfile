@@ -6,7 +6,7 @@ LABEL org.opencontainers.image.source="https://github.com/eltociear/skill-audit-
 LABEL org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app
-COPY scanner.py cli.py ./
+COPY scanner.py behaviors.py cli.py ./
 
 # Default entry: pass arguments through to the CLI.
 # Example: docker run --rm -v "$PWD:/work" ghcr.io/eltociear/skill-audit-mcp:v1 --path /work --severity medium
