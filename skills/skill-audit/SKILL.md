@@ -3,7 +3,7 @@ name: skill-audit
 description: Checks an agent skill, Claude Code plugin, slash command or MCP server for malicious behavior before it is installed or trusted. Use when the user is about to install or has just downloaded a skill or plugin, asks "is this skill safe?", wants the skills already on this machine checked, or wants their own skill reviewed before publishing. Finds credential theft, download-and-execute, prompt injection, commands that run when the skill loads, hooks, invisible Unicode text and symlinks that leave the folder. Not for npm or PyPI packages, and not a general code review.
 license: MIT
 compatibility: Python 3.8+, standard library only. Network is needed only for --github.
-allowed-tools: Read Grep Glob Bash(python3 *skill-audit/scripts/cli.py *)
+allowed-tools: Read Grep Glob Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/cli.py" *)
 ---
 
 # Skill Audit
@@ -32,6 +32,8 @@ python3 "${CLAUDE_SKILL_DIR}/scripts/cli.py" --installed                        
 
 Add `--json` when there are many findings. Exit codes: `0` nothing HIGH or above, `1` HIGH or
 CRITICAL found, `3` nothing could be scanned. **`3` is not a pass.** Say that the scan failed.
+Run the command on its own: a nonzero exit code is shown to you, and an added `; echo $?` only
+triggers a permission prompt.
 
 ## 2. Read
 
@@ -72,6 +74,8 @@ Lead with one verdict:
 - **Do not install**: it sends secrets out, runs fetched code it does not disclose, or hides something.
 - **Install with care**: it works as described but has reach the user should accept knowingly. Name it.
 - **No problems found**: say what was scanned and read.
+- **Not checked**: the scan did not run, was denied or failed. Say why, give the user the command, and
+  do not fill the gap with what you remember about the project.
 
 Then list each finding that matters: file and line, what it does, why it matters here. Mention
 false positives in one line. Never write "safe": a static scan cannot prove that, and a later

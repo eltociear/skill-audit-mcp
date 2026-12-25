@@ -22,7 +22,7 @@ import json
 import re
 import os
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 PROTOCOL_VERSION = "2024-11-05"
 SERVER_NAME = "skill-audit"
 

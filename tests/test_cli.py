@@ -135,6 +135,15 @@ class Context(Tree):
 
 
 class Documented(Tree):
+    def test_skill_commands_are_preapproved(self):
+        with open(os.path.join(ROOT, 'skills', 'skill-audit', 'SKILL.md'), encoding='utf-8') as fh:
+            text = fh.read()
+        allowed = re.search(r'Bash\((python3 .*) \*\)', text).group(1)
+        commands = [x for x in text.splitlines() if x.startswith('python3 ')]
+        self.assertTrue(commands)
+        for c in commands:
+            self.assertTrue(c.startswith(allowed + ' '), c)
+
     """Every command we publish has to parse."""
 
     def test_pre_commit_args(self):

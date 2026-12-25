@@ -68,8 +68,10 @@ curl -X POST https://eltociear-skill-audit.hf.space/audit \
 Six of those groups are reported as **context rather than as findings**: an external
 download, a documented install command, a broad filesystem glob. They appear in the
 report and score zero. That demotion, plus requiring a dynamic-input signal on the same
-line before `eval`/`exec` counts at all, is what took the false-positive rate from
-14.8% to 1.0% over a 196-server sample.
+line before `eval`/`exec` counts at all, removes most of the false alarms. On 1,485 published
+skills the rules had not seen before, 5.5% had a HIGH or CRITICAL match, and none that we reviewed
+was malicious. The [data and the script](https://github.com/eltociear/skill-audit-mcp/tree/main/calibration)
+are in the repository.
 
 **No CVE has ever been assigned to a finding from this scanner.** An earlier version of this
 page advertised a count of disclosed CVEs, and a pattern table broken into classes the
@@ -124,4 +126,4 @@ skill-audit-mcp is the static-analysis layer for that problem — fast, scriptab
 
 ---
 
-[GitHub](https://github.com/eltociear/skill-audit-mcp) · [Glama](https://glama.ai/mcp/servers/@eltociear/skill-audit-mcp) · [Polar](https://polar.sh/eltociear) · [x402 endpoint](https://eltociear-skill-audit.hf.space/audit)
+[GitHub](https://github.com/eltociear/skill-audit-mcp) · [Glama](https://glama.ai/mcp/servers/@eltociear/skill-audit-mcp) · [x402 endpoint](https://eltociear-skill-audit.hf.space/audit)

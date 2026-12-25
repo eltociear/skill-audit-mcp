@@ -119,7 +119,7 @@ jobs:
 ```yaml
 repos:
   - repo: https://github.com/eltociear/skill-audit-mcp
-    rev: v1.3.0
+    rev: v1.3.1
     hooks:
       - id: skill-audit-mcp
 ```
