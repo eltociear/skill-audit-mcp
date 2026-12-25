@@ -1,0 +1,449 @@
+{
+ "engine": "1.3.0",
+ "skills_found": 1030,
+ "skills_unique": 963,
+ "flagged": 23,
+ "flagged_pct": 2.39,
+ "skills_per_rule": {
+  "download_execute": 7,
+  "auth_bypass": 6,
+  "code_execution": 4,
+  "key_generation": 3,
+  "credential_exfil": 2,
+  "prompt_injection": 1
+ },
+ "repos": [
+  {
+   "repo": "anthropics/skills",
+   "commit": "719bc4d770751e89b8937629f83a2f87bcdef070"
+  },
+  {
+   "repo": "getsentry/skills",
+   "commit": "6bc9c0e69772c3511c424a063e78f396566927dd"
+  },
+  {
+   "repo": "trailofbits/skills",
+   "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5"
+  },
+  {
+   "repo": "vercel-labs/agent-skills",
+   "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+  },
+  {
+   "repo": "obra/superpowers",
+   "commit": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  {
+   "repo": "openai/skills",
+   "commit": "49f948faa9258a0c61caceaf225e179651397431"
+  },
+  {
+   "repo": "huggingface/skills",
+   "commit": "a36995947892afcd42e27f168c9d9962f54ff273"
+  },
+  {
+   "repo": "cloudflare/skills",
+   "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
+  },
+  {
+   "repo": "google-gemini/gemini-skills",
+   "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2"
+  },
+  {
+   "repo": "supabase/agent-skills",
+   "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+  },
+  {
+   "repo": "expo/skills",
+   "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621"
+  },
+  {
+   "repo": "microsoft/skills",
+   "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73"
+  },
+  {
+   "repo": "stripe/ai",
+   "commit": "335fe82ee80360ef58431ed621446dcc5ecad105"
+  },
+  {
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d"
+  },
+  {
+   "repo": "kepano/obsidian-skills",
+   "commit": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5"
+  },
+  {
+   "repo": "addyosmani/agent-skills",
+   "commit": "702dac3bb2282d8c88c003acb15070e21331cd08"
+  },
+  {
+   "repo": "remotion-dev/skills",
+   "commit": "2d814248b8204fd4ee081ec67a8d334f020a3b88"
+  },
+  {
+   "repo": "wshobson/agents",
+   "commit": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5"
+  },
+  {
+   "repo": "hashicorp/agent-skills",
+   "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f"
+  }
+ ],
+ "matches": [
+  {
+   "repo": "anthropics/skills",
+   "skill": "skills/claude-api",
+   "hits": [
+    {
+     "file": "skills/claude-api/shared/user-profiles/profile_check.py",
+     "line": 976,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    }
+   ]
+  },
+  {
+   "repo": "getsentry/skills",
+   "skill": "skills/skill-scanner",
+   "hits": [
+    {
+     "file": "skills/skill-scanner/scripts/scan_skill.py",
+     "line": 33,
+     "severity": "HIGH",
+     "rule": "prompt_injection"
+    }
+   ]
+  },
+  {
+   "repo": "getsentry/skills",
+   "skill": "skills/security-review",
+   "hits": [
+    {
+     "file": "skills/security-review/SKILL.md",
+     "line": 189,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    },
+    {
+     "file": "skills/security-review/SKILL.md",
+     "line": 190,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    },
+    {
+     "file": "skills/security-review/SKILL.md",
+     "line": 206,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    }
+   ]
+  },
+  {
+   "repo": "trailofbits/skills",
+   "skill": "plugins/culture-index/skills/interpreting-culture-index",
+   "hits": [
+    {
+     "file": "plugins/culture-index/skills/interpreting-culture-index/SKILL.md",
+     "line": 130,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "trailofbits/skills",
+   "skill": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator",
+   "hits": [
+    {
+     "file": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
+     "line": 98,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    },
+    {
+     "file": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator/SKILL.md",
+     "line": 127,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    }
+   ]
+  },
+  {
+   "repo": "trailofbits/skills",
+   "skill": "plugins/sharp-edges/skills/sharp-edges",
+   "hits": [
+    {
+     "file": "plugins/sharp-edges/skills/sharp-edges/SKILL.md",
+     "line": 291,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    }
+   ]
+  },
+  {
+   "repo": "trailofbits/skills",
+   "skill": "plugins/testing-handbook-skills/skills/libafl",
+   "hits": [
+    {
+     "file": "plugins/testing-handbook-skills/skills/libafl/SKILL.md",
+     "line": 82,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "trailofbits/skills",
+   "skill": "plugins/devcontainer-setup/skills/devcontainer-setup",
+   "hits": [
+    {
+     "file": "plugins/devcontainer-setup/skills/devcontainer-setup/resources/post_install.py",
+     "line": 279,
+     "severity": "CRITICAL",
+     "rule": "key_generation"
+    }
+   ]
+  },
+  {
+   "repo": "obra/superpowers",
+   "skill": "skills/brainstorming",
+   "hits": [
+    {
+     "file": "skills/brainstorming/scripts/server.cjs",
+     "line": 540,
+     "severity": "HIGH",
+     "rule": "code_execution"
+    }
+   ]
+  },
+  {
+   "repo": "openai/skills",
+   "skill": "skills/.curated/security-threat-model",
+   "hits": [
+    {
+     "file": "skills/.curated/security-threat-model/SKILL.md",
+     "line": 72,
+     "severity": "CRITICAL",
+     "rule": "credential_exfil"
+    }
+   ]
+  },
+  {
+   "repo": "openai/skills",
+   "skill": "skills/.curated/render-deploy",
+   "hits": [
+    {
+     "file": "skills/.curated/render-deploy/SKILL.md",
+     "line": 111,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "openai/skills",
+   "skill": "skills/.curated/sentry",
+   "hits": [
+    {
+     "file": "skills/.curated/sentry/SKILL.md",
+     "line": 18,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "huggingface/skills",
+   "skill": "skills/hf-cli",
+   "hits": [
+    {
+     "file": "skills/hf-cli/SKILL.md",
+     "line": 7,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "google-gemini/gemini-skills",
+   "skill": "skills/gemini-api-cli",
+   "hits": [
+    {
+     "file": "skills/gemini-api-cli/SKILL.md",
+     "line": 16,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "expo/skills",
+   "skill": "plugins/expo/skills/eas-app-stores",
+   "hits": [
+    {
+     "file": "plugins/expo/skills/eas-app-stores/SKILL.md",
+     "line": 17,
+     "severity": "CRITICAL",
+     "rule": "credential_exfil"
+    }
+   ]
+  },
+  {
+   "repo": "microsoft/skills",
+   "skill": ".github/plugins/azure-sdk-python/skills/azure-cosmos-db-py",
+   "hits": [
+    {
+     "file": ".github/plugins/azure-sdk-python/skills/azure-cosmos-db-py/SKILL.md",
+     "line": 72,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": ".github/plugins/azure-sdk-python/skills/azure-cosmos-db-py/SKILL.md",
+     "line": 127,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": ".github/plugins/azure-sdk-python/skills/azure-cosmos-db-py/assets/cosmos_client_template.py",
+     "line": 47,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    }
+   ]
+  },
+  {
+   "repo": "stripe/ai",
+   "skill": "providers/gemini/plugin/skills/stripe-directory",
+   "hits": [
+    {
+     "file": "providers/gemini/plugin/skills/stripe-directory/SKILL.md",
+     "line": 135,
+     "severity": "CRITICAL",
+     "rule": "download_execute"
+    }
+   ]
+  },
+  {
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "skill": "skills/scikit-bio",
+   "hits": [
+    {
+     "file": "skills/scikit-bio/SKILL.md",
+     "line": 318,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    }
+   ]
+  },
+  {
+   "repo": "K-Dense-AI/scientific-agent-skills",
+   "skill": "skills/labarchive-integration",
+   "hits": [
+    {
+     "file": "skills/labarchive-integration/SKILL.md",
+     "line": 183,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    }
+   ]
+  },
+  {
+   "repo": "addyosmani/agent-skills",
+   "skill": "skills/constraint-driven-development",
+   "hits": [
+    {
+     "file": "skills/constraint-driven-development/SKILL.md",
+     "line": 294,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    }
+   ]
+  },
+  {
+   "repo": "wshobson/agents",
+   "skill": "plugins/protect-mcp/skills/protect-mcp-setup",
+   "hits": [
+    {
+     "file": "plugins/protect-mcp/skills/protect-mcp-setup/SKILL.md",
+     "line": 48,
+     "severity": "CRITICAL",
+     "rule": "key_generation"
+    }
+   ]
+  },
+  {
+   "repo": "wshobson/agents",
+   "skill": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe",
+   "hits": [
+    {
+     "file": "plugins/signed-audit-trails/skills/signed-audit-trails-recipe/SKILL.md",
+     "line": 44,
+     "severity": "CRITICAL",
+     "rule": "key_generation"
+    }
+   ]
+  },
+  {
+   "repo": "wshobson/agents",
+   "skill": "plugins/block-no-verify/skills/block-no-verify-hook",
+   "hits": [
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 3,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 12,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 20,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 21,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 23,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 50,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 62,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 100,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    },
+    {
+     "file": "plugins/block-no-verify/skills/block-no-verify-hook/SKILL.md",
+     "line": 130,
+     "severity": "HIGH",
+     "rule": "auth_bypass"
+    }
+   ]
+  }
+ ]
+}

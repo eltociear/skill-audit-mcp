@@ -1,0 +1,13 @@
+{
+  "name": "skill-audit-mcp",
+  "description": "Security checks for agent skills, plugins and MCP servers.",
+  "owner": { "name": "Ikko Eltociear Ashimine" },
+  "plugins": [
+    {
+      "name": "skill-audit",
+      "source": "./",
+      "description": "Check agent skills, plugins and MCP servers for malicious behavior before you install them. Local, no account, nothing is executed.",
+      "category": "security"
+    }
+  ]
+}

@@ -1,13 +1,11 @@
 - id: skill-audit-mcp
   name: skill-audit-mcp
-  description: Static security scanner for MCP servers, AI agent skills, and plugins. 17 attack patterns (65 signatures) across 4 severity levels (CRITICAL/HIGH/MEDIUM/LOW) — credential exfiltration, download-and-execute, prompt injection, code execution, seed-phrase harvest, auth bypass.
-  entry: python3 cli.py
-  language: python
-  language_version: python3
+  description: Static security scanner for agent skills, plugins and MCP servers (credential exfiltration, download-and-execute, prompt injection, hidden Unicode, load-time commands).
+  entry: cli.py
+  language: script
   pass_filenames: false
   args:
     - "--path=."
     - "--min-severity=MEDIUM"
     - "--fail-on=HIGH"
-  types: [file]
-  files: \.(py|js|ts|mjs|json|md|yaml|yml|toml)$
+  types_or: [python, javascript, ts, json, markdown, yaml, toml, shell]

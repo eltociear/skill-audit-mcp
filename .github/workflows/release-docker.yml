@@ -2,7 +2,7 @@
 # Image becomes available at: ghcr.io/eltociear/skill-audit-mcp:<tag>
 #
 # Users can then run the scanner without installing Python:
-#   docker run --rm -v "$PWD:/work" ghcr.io/eltociear/skill-audit-mcp:v1 audit /work
+#   docker run --rm -v "$PWD:/work" ghcr.io/eltociear/skill-audit-mcp:1 --path /work
 #
 # Or use as a sidecar in any CI that supports container jobs.
 

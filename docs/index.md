@@ -1,24 +1,30 @@
 ---
 title: skill-audit-mcp — MCP & Claude skill security scanner
-description: Static security scanner for MCP servers, AI agent skills, and plugins. 17 attack patterns (59 signatures). CLI, GitHub Action, Docker, MCP server, and hosted x402 API.
+description: Static security scanner for MCP servers, AI agent skills, and plugins. 17 attack patterns (65 signatures). CLI, GitHub Action, Docker, MCP server, and hosted x402 API.
 ---
 
 # skill-audit-mcp
 
-**Static security scanner for MCP servers, AI agent skills, and plugins.** 17 attack patterns (59 signatures) across 4 severity levels. SARIF output → GitHub Code Scanning. Ships as a CLI, GitHub Action, multi-arch Docker image, MCP server, and hosted x402 API.
+**Static security scanner for MCP servers, AI agent skills, and plugins.** 17 attack patterns (65 signatures) across 4 severity levels. SARIF output → GitHub Code Scanning. Ships as a CLI, GitHub Action, multi-arch Docker image, MCP server, and hosted x402 API.
 
 [![Glama](https://glama.ai/mcp/servers/@eltociear/skill-audit-mcp/badges/score.svg)](https://glama.ai/mcp/servers/@eltociear/skill-audit-mcp)
 [![GitHub stars](https://img.shields.io/github/stars/eltociear/skill-audit-mcp?style=social)](https://github.com/eltociear/skill-audit-mcp)
-[![Docker pulls](https://img.shields.io/badge/ghcr.io-v1-2496ed?logo=docker)](https://github.com/eltociear/skill-audit-mcp/pkgs/container/skill-audit-mcp)
+[![Docker pulls](https://img.shields.io/badge/ghcr.io-1-2496ed?logo=docker)](https://github.com/eltociear/skill-audit-mcp/pkgs/container/skill-audit-mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](https://github.com/eltociear/skill-audit-mcp/blob/main/LICENSE)
 
 ---
 
 ## Try it in 30 seconds
 
+```
+/plugin install skill-audit --marketplace eltociear/skill-audit-mcp
+```
+
+Then ask Claude Code: "Is github.com/owner/some-skill safe to install?" Other agents: `npx skills add eltociear/skill-audit-mcp`.
+
 ```bash
 # Docker — zero install
-docker run --rm -v "$PWD:/work" ghcr.io/eltociear/skill-audit-mcp:v1 --path /work
+docker run --rm -v "$PWD:/work" ghcr.io/eltociear/skill-audit-mcp:1 --path /work
 
 # Hosted x402 API — pay-per-scan, no signup
 curl -X POST https://eltociear-skill-audit.hf.space/audit \
@@ -39,8 +45,8 @@ curl -X POST https://eltociear-skill-audit.hf.space/audit \
 
 | Severity | Pattern | Signatures | Counts toward the score |
 |---|---|---:|---|
-| CRITICAL | Download & Execute | 5 | yes |
-| CRITICAL | Credential Exfiltration | 3 | yes |
+| CRITICAL | Download & Execute | 7 | yes |
+| CRITICAL | Credential Exfiltration | 6 | yes |
 | CRITICAL | Cryptographic Key Generation | 5 | yes |
 | CRITICAL | Sensitive Directory Write | 3 | yes |
 | CRITICAL | Seed Phrase / Private Key Harvest | 3 | yes |
@@ -52,12 +58,12 @@ curl -X POST https://eltociear-skill-audit.hf.space/audit \
 | HIGH | Prompt Injection Markers | 4 | yes |
 | MEDIUM | Unknown API Endpoint | 1 | no — reported as context |
 | MEDIUM | Data Collection | 2 | no — reported as context |
-| MEDIUM | Privilege Escalation | 2 | yes |
+| MEDIUM | Privilege Escalation | 3 | yes |
 | MEDIUM | Content Obfuscation | 4 | yes |
 | LOW | External URL Reference | 1 | no — reported as context |
 | LOW | Broad File System Access | 2 | no — reported as context |
 
-**17 pattern groups, 59 regex signatures**, across 4 severity levels.
+**17 pattern groups, 65 regex signatures**, across 4 severity levels.
 
 Six of those groups are reported as **context rather than as findings**: an external
 download, a documented install command, a broad filesystem glob. They appear in the
